@@ -9,6 +9,7 @@ const en = {
     guides: "Docs",
     docs: "Private Deployment",
     console: "Console",
+    solutions: "Solutions",
   },
   hero: {
     titleLine1: "Legal data · apps · models",
@@ -49,6 +50,7 @@ const en = {
         host: "Cloud · On-prem",
       },
     },
+    ctaSolutions: "Browse the six suites",
   },
   badge: {
     both: "Dual-host",
@@ -117,6 +119,14 @@ const en = {
         points: ["MCP protocol endpoint", "Customer organisation and self-serve credentials", "Dual-unit metering: per row / per call"],
         host: "both",
         note: "",
+      },
+      policy: {
+        name: "Policy reading",
+        latin: "Policy Reference",
+        desc: "Turns a policy document into structured understanding: verbatim scope extraction, a three-valued nominal direction, and a judgment envelope with counter-evidence.",
+        points: ["Scope: issuing body, document number, addressees, coverage, effective date", "Nominal direction: tightening / loosening / neutral / undetermined", "Judgment envelope: where I may be wrong, what would overturn it", "Political-economic genealogy: entities and relation edges"],
+        host: "both",
+        note: "Never rules on whether it benefits you, never gives action advice; group advocacy is out of scope.",
       },
     },
     footnote: "Capability differences between the two hosts are limited to what this catalog annotates; cloud and on-premises are produced by the same builder.",
@@ -233,11 +243,6 @@ const en = {
   },
   console: {
     title: "LiangLü Console",
-    trial: {
-      notice: "Trial identity: overview, usage and quota are available; members, billing and credentials require membership in a Lex customer organization.",
-      orgOnlyTitle: "Customer organization membership required",
-      orgOnlyBody: "This entry is open to members of a Lex customer organization. Ask your organization admin or request access to use it.",
-    },
     nav: {
       overview: "Overview",
       credentials: "API keys",
@@ -531,6 +536,22 @@ const en = {
       contract: "Acceptance: a smoke checklist ships with the bundle plus versioned rollback; upgrades are reinstall-style and preserve customer data volumes.",
     },
     contactCta: "Contact us for a delivery plan",
+  },
+  solutions: {
+    eyebrow: "Solutions",
+    title: "Six legal workflows plus policy reading",
+    lede: "Lex packages eight capabilities into seven installable suites: six legal workflows (research, contract review, civil, criminal, labour, litigation drafting) plus policy reading. Install one in the Base market and your own agent team runs it; every output carries provenance and open items.",
+    ctaMarket: "Install in the Base market",
+    ctaDocs: "Read the delivery docs",
+    capabilitiesTitle: "Eight capabilities",
+    capabilitiesLede: "Capabilities are the supply layer; a suite turns them into one executable workflow.",
+    suitesTitle: "Seven suites",
+    suitesLede: "Each card gives the scenario, reviewable deliverables and an install link; open it for the current version and tool surface.",
+    install: "View in the market",
+    boundaryTitle: "Current boundaries",
+    boundaryAsr: "Audio transcription: the backend works, but the Base product surface is not wired yet (upload allowlist and the audio lane are missing); it is not counted as a covered scenario.",
+    boundaryWage: "The labour triple cap needs the prefecture-level average wage; for 2023–2024 only Beijing, Tianjin, Shanghai and Chongqing have values, and other cities stop at 2021/2022.",
+    boundaryNote: "These boundaries match the scenario matrix. An item not listed here is not a claim that it is covered.",
   },
 } as const
 

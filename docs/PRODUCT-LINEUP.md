@@ -10,7 +10,7 @@
    |
    +-- 能力 capabilities（能单独报价 / 单独停 / 单独计量）
    |     search  法律检索      contract 合同智能    matter 案件
-   |     esign   电子签署      models   自有法律模型
+   |     esign   电子签署      models   自有法律模型      policy 政心政策解读
    |
    +-- 交付 delivery（不是能力，是拿到能力的方式）
    |     distribution 私有化交付包      access 接入与凭据
@@ -47,6 +47,7 @@
 | `matter` | 案件 | Matter | 可用 | 可用 | 平台直供（不打包） | 按次 |
 | `esign` | 电子签署 | E-Signature | 内测 | 未开放 | 合同审查（附加） | 按份 |
 | `models` | 自有法律模型 | Lex Models | 不可用 | 可用 | 内嵌于合同智能 | 不单独计量 |
+| `policy` | 政心政策解读 | Policy Reference | 可用 | 可用 | 政心政策解读套件 | 按次 |
 | `distribution` | 私有化交付包 | Distribution | — | 可用 | 交付形态 | 按项目 |
 | `access` | API / MCP 接入 | API & MCP | 可用 | 可用 | 统一入口 | 按次 + 按行 |
 
@@ -67,6 +68,7 @@
 | `lex-civil-nine-step` | 识律 · 民事诉讼套件 | `search` | 九步分析：诉讼请求 → 请求权基础 → 抗辩 → 要件 → 检索 → 争点 |
 | `lex-criminal-defense` | 识律 · 刑事辩护套件 | `search` | 总控流程 · 认罪认罚/不起诉论证 · 庭审发问提纲 |
 | `lex-labor` | 识律 · 劳动法套件 | `search` | 劳动仲裁全流程 · 劳动补偿金 / 人身损害双计算器 |
+| `lex-zhengxin-policy-impact` | 识律 · 政心政策解读套件 | `policy` | 政策作用面逐字抽取 · 名义方向三值 · 判断信封 |
 
 **回答「合同审查怎么买」**：能力是 `contract`（+ `search`），打包是 `lex-contract-review-cn`，云上是控制台开通 + 按次/按行计量，私有化是交付包的 `corpus` 档。三句话一次说完，不必现场解释。
 

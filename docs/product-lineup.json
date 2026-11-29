@@ -176,6 +176,21 @@
       "status": "live",
       "metering": "per_call+per_row",
       "boundary": "接入面本身不具备业务语义；它计量的是各能力行的调用"
+    },
+    {
+      "id": "policy",
+      "segment": "capability",
+      "name": "政心政策解读",
+      "latin": "Policy Reference",
+      "desc": "把政策文件读成作用面、名义方向与带反证的判断信封；政经谱系走参照系实体与关系边。",
+      "surface": "fd-zhengxin-reference · 7 个工具",
+      "host": {
+        "cloud": "available",
+        "private": "available"
+      },
+      "status": "live",
+      "metering": "per_call",
+      "boundary": "不裁定对用户有利与否、不给行动建议；群体倡导不开放。"
     }
   ],
   "suites": [
@@ -227,6 +242,14 @@
         "search"
       ],
       "preset": "劳动仲裁全流程 + 劳动补偿金/人身损害双计算器"
+    },
+    {
+      "id": "lex-zhengxin-policy-impact",
+      "name": "识律 · 政心政策解读套件",
+      "consumes": [
+        "policy"
+      ],
+      "preset": "政策作用面逐字抽取 + 名义方向三值 + 判断信封（政心参照系）"
     }
   ],
   "tiers": [

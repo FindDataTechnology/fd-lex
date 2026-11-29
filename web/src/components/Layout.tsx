@@ -60,6 +60,9 @@ function Layout({ children }: { children: ReactNode }) {
               >
                 {t('nav.capabilities')}
               </AnchorLink>
+              <NavLink to="/solutions" className="text-ink-soft transition-colors hover:text-ink">
+                {t('nav.solutions')}
+              </NavLink>
               <AnchorLink hash="pricing" className="text-ink-soft transition-colors hover:text-ink">
                 {t('nav.pricing')}
               </AnchorLink>

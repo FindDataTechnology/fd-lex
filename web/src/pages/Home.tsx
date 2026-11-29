@@ -9,7 +9,7 @@ import StackDiagram from '../components/StackDiagram'
 // segment 字段一一对应。scripts/check_product_lineup.py 会解析本常量，
 // 与本文件外的任何一处投影不等即红——改这里必须同时改真源。
 const SEGMENTS = [
-  { id: 'capability', keys: ['search', 'contract', 'matter', 'esign', 'models'] },
+  { id: 'capability', keys: ['search', 'contract', 'matter', 'esign', 'models', 'policy'] },
   { id: 'delivery', keys: ['distribution', 'access'] },
 ] as const
 const STAT_KEYS = ['wenshu', 'catalog', 'tools'] as const
@@ -60,6 +60,12 @@ function Hero() {
             >
               {t('hero.ctaCatalog')}
             </a>
+            <Link
+              to="/solutions"
+              className="rounded-md border border-white/30 px-5 py-2.5 text-sm text-white transition-colors hover:border-white/60"
+            >
+              {t('hero.ctaSolutions')}
+            </Link>
             <Link
               to="/console"
               className="rounded-md border border-white/30 px-5 py-2.5 text-sm text-white transition-colors hover:border-white/60"

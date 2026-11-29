@@ -589,7 +589,7 @@
     "suitesLede": "Each card gives the scenario, reviewable deliverables and an install link; open it for the current version and tool surface.",
     "install": "View in the market",
     "boundaryTitle": "Current boundaries",
-    "boundaryAsr": "Audio transcription: the backend works, but the Base product surface is not wired yet (upload allowlist and the audio lane are missing); it is not counted as a covered scenario.",
+    "boundaryAsr": "Audio transcription: available through the 词元 whisper-1 lane (via router); transcripts carry chunk-level timestamps. Word-level timestamps are not provided upstream and are not claimed here.",
     "boundaryWage": "The labour triple cap needs the prefecture-level average wage; for 2023–2024 only Beijing, Tianjin, Shanghai and Chongqing have values, and other cities stop at 2021/2022.",
     "boundaryNote": "These boundaries match the scenario matrix. An item not listed here is not a claim that it is covered."
   }

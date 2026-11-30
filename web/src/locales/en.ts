@@ -550,7 +550,7 @@ const en = {
     install: "View in the market",
     boundaryTitle: "Current boundaries",
     boundaryAsr: "Audio transcription: available through the 词元 whisper-1 lane (via router); transcripts carry chunk-level timestamps. Word-level timestamps are not provided upstream and are not claimed here.",
-    boundaryWage: "The labour triple cap needs the prefecture-level average wage. The NBS major-city table has 2023–2024 values for only four municipalities; the structured yearbook store already holds 2024 data for some provinces (Sichuan, Henan, Shandong, Zhejiang, Gansu), which is being normalised and wired — until then the item still aborts.",
+    boundaryWage: "The labour triple cap needs the prefecture-level average wage. Clean city-level values are now wired from the structured yearbook store for Hebei, Henan and Sichuan (2024) and Sichuan (2023); other provinces wait for the yearbook xlsx parse backlog and abort until then — never substituted with province-level or older-year values.",
     boundaryNote: "These boundaries match the scenario matrix. An item not listed here is not a claim that it is covered.",
   },
 } as const

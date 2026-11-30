@@ -9,7 +9,12 @@ import { useLocation, useNavigate } from 'react-router-dom'
 
 import { WANXING_ORIGIN } from '../console/config'
 
-const LINE = 'lex-marketing'
+// 良律（LiangLü）与识律家族共用这一份 SPA 构建，但对外是两个产品面：
+// law.finddatatech.cloud 是良律自己的门面，绑它自己的线 id，人设/主题色可以与
+// 识律营销页分开；其余宿主（lex.*，以及本地/预览）仍走 lex-marketing。
+export function copilotLineForHost(host: string): string {
+  return host === 'law.finddatatech.cloud' ? 'lianglu' : 'lex-marketing'
+}
 
 // 营销页唯一有意义的动词是站内导航；白名单按路由前缀收敛到转化路径。
 const NAV_TARGETS = ['/console', '/deploy', '/docs'] as const
@@ -62,7 +67,7 @@ export function MarketingCopilot() {
     const script = document.createElement('script')
     script.src = `${WANXING_ORIGIN}/copilot.js`
     script.async = true
-    script.setAttribute('data-line', LINE)
+    script.setAttribute('data-line', copilotLineForHost(window.location.hostname))
     // 首屏只有 48px 圆钮：营销页不该一进门就弹 420×640 面板。
     script.setAttribute('data-open', '0')
     document.head.appendChild(script)

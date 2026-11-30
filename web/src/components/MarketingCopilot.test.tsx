@@ -7,7 +7,7 @@ import { cleanup, render } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { MemoryRouter } from 'react-router-dom'
 
-import { MarketingCopilot } from './MarketingCopilot'
+import { MarketingCopilot, copilotLineForHost } from './MarketingCopilot'
 
 type CopilotApi = {
   context?: () => Record<string, unknown>
@@ -89,5 +89,13 @@ describe('挂载可独立回滚（line-reception-copilot「挂载与绑定分离
     vi.stubEnv('VITE_COPILOT_MOUNT', '')
     mount()
     expect(loader()).toBeTruthy()
+  })
+})
+
+describe('良律面使用自己的线 id', () => {
+  it('law.* 走 lianglu，其余宿主仍走 lex-marketing', () => {
+    expect(copilotLineForHost('law.finddatatech.cloud')).toBe('lianglu')
+    expect(copilotLineForHost('lex.finddatatech.cloud')).toBe('lex-marketing')
+    expect(copilotLineForHost('localhost')).toBe('lex-marketing')
   })
 })

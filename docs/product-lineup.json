@@ -252,44 +252,12 @@
       "preset": "政策作用面逐字抽取 + 名义方向三值 + 判断信封（政心参照系）"
     },
     {
-      "id": "lex-consumer-rights",
-      "name": "识律 · 消费者权益套件",
+      "id": "lex-selfhelp",
+      "name": "识律 · 法律自助套件",
       "consumes": [
         "search"
       ],
-      "preset": "消费纠纷诊断 + 惩罚性赔偿计算（退一赔三/十倍）+ 12315/起诉路径 + 文书"
-    },
-    {
-      "id": "lex-fight-response",
-      "name": "识律 · 打架应对套件",
-      "consumes": [
-        "search"
-      ],
-      "preset": "治安后果与程序 + 故意伤害/正当防卫定性 + 人身损害赔偿 + 和解/谅解书"
-    },
-    {
-      "id": "lex-ecommerce",
-      "name": "识律 · 电商消费套件",
-      "consumes": [
-        "search"
-      ],
-      "preset": "网购纠纷法律层处理 + 平台/监管投诉路径 + 文书（不含平台内部规则）"
-    },
-    {
-      "id": "lex-hotel",
-      "name": "识律 · 酒店住宿套件",
-      "consumes": [
-        "search"
-      ],
-      "preset": "退订/超售/押金/安全保障的法律层处理 + 人身损害测算 + 投诉路径"
-    },
-    {
-      "id": "lex-marriage-family",
-      "name": "识律 · 婚姻家事套件",
-      "consumes": [
-        "search"
-      ],
-      "preset": "离婚路径 + 财产分割 + 抚养权/抚养费 + 彩礼返还 + 家暴保护令"
+      "preset": "五类分流（消费者权益/电商/酒店/打架/婚姻家事）+ 惩罚性赔偿/人身损害计算 + 治安应对 + 和解/谅解 + 婚姻家事分支"
     }
   ],
   "tiers": [

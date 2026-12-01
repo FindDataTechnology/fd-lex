@@ -18,8 +18,7 @@
    +-- 打包 suites（套件 = 若干能力行 + 技能层内容）
    |     lex-legal-research / lex-contract-review-cn / lex-litigation-docs
    |     lex-civil-nine-step / lex-criminal-defense / lex-labor
-   |     lex-zhengxin-policy-impact / lex-consumer-rights / lex-fight-response
-   |     lex-ecommerce / lex-hotel / lex-marriage-family
+   |     lex-zhengxin-policy-impact / lex-selfhelp
    |
    +-- 档位 tiers（私有化装哪些数据域）
          引用包 / 语料包 / 文书包
@@ -71,11 +70,7 @@
 | `lex-criminal-defense` | 识律 · 刑事辩护套件 | `search` | 总控流程 · 认罪认罚/不起诉论证 · 庭审发问提纲 |
 | `lex-labor` | 识律 · 劳动法套件 | `search` | 劳动仲裁全流程 · 劳动补偿金 / 人身损害双计算器 |
 | `lex-zhengxin-policy-impact` | 识律 · 政心政策解读套件 | `policy` | 政策作用面逐字抽取 · 名义方向三值 · 判断信封 |
-| `lex-consumer-rights` | 识律 · 消费者权益套件 | `search` | 消费纠纷诊断 · 惩罚性赔偿计算（退一赔三/十倍） · 12315/起诉路径 · 文书 |
-| `lex-fight-response` | 识律 · 打架应对套件 | `search` | 治安后果与程序 · 故意伤害/正当防卫定性 · 人身损害赔偿 · 和解/谅解书 |
-| `lex-ecommerce` | 识律 · 电商消费套件 | `search` | 网购纠纷法律层 · 平台/监管投诉路径 · 文书（不含平台内部规则） |
-| `lex-hotel` | 识律 · 酒店住宿套件 | `search` | 退订/超售/押金/安全保障 · 人身损害测算 · 投诉路径 |
-| `lex-marriage-family` | 识律 · 婚姻家事套件 | `search` | 离婚路径 · 财产分割 · 抚养权/抚养费 · 彩礼返还 · 家暴保护令 |
+| `lex-selfhelp` | 识律 · 法律自助套件 | `search` | 五类分流（消费/电商/酒店/打架/婚姻） · 惩罚性赔偿/人身损害计算 · 治安应对 · 和解/谅解 · 婚姻分支 |
 
 **回答「合同审查怎么买」**：能力是 `contract`（+ `search`），打包是 `lex-contract-review-cn`，云上是控制台开通 + 按次/按行计量，私有化是交付包的 `corpus` 档。三句话一次说完，不必现场解释。
 

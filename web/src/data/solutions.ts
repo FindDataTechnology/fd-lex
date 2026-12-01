@@ -172,8 +172,8 @@ export const SUITES: SolutionSuite[] = [
     scenario_en: 'E-commerce disputes handled at the legal level and complaint paths, without pretending to know platform rules.',
     deliverables: ['法律关系诊断', '平台/12315/诉讼路径', '文书草稿'],
     deliverables_en: ['Legal diagnosis', 'Platform / regulator / litigation paths', 'Document draft'],
-    packName: '识律 · 电商消费套件', packName_en: 'Lex · E-commerce suite', packId: '',
-    published: false,
+    packName: '识律 · 电商消费套件', packName_en: 'Lex · E-commerce suite', packId: 'u5-BTvDjiXpR6apQNnmBpQ',
+    published: true,
   },
   {
     id: 'lex-hotel', name: '酒店住宿套件', name_en: 'Hotel stay suite',
@@ -181,8 +181,8 @@ export const SUITES: SolutionSuite[] = [
     scenario_en: 'Cancellations, overbooking, deposits and injuries handled through contract and tort.',
     deliverables: ['纠纷诊断与路径', '人身损害测算（按计算器契约）', '投诉/起诉文书草稿'],
     deliverables_en: ['Diagnosis and paths', 'Injury damages per calculator contract', 'Complaint or litigation draft'],
-    packName: '识律 · 酒店住宿套件', packName_en: 'Lex · Hotel stay suite', packId: '',
-    published: false,
+    packName: '识律 · 酒店住宿套件', packName_en: 'Lex · Hotel stay suite', packId: 'm8Vq8f9CsZLtXyXjXhnAHg',
+    published: true,
   },
   {
     id: 'lex-marriage-family', name: '婚姻家事套件', name_en: 'Marriage & family suite',
@@ -190,8 +190,8 @@ export const SUITES: SolutionSuite[] = [
     scenario_en: 'Divorce paths, property, custody, bride price and protective orders, handled item by item.',
     deliverables: ['路径与管辖卡', '财产/抚养分支清单', '协议或起诉状草稿'],
     deliverables_en: ['Path and jurisdiction card', 'Property and custody branch list', 'Agreement or complaint draft'],
-    packName: '识律 · 婚姻家事套件', packName_en: 'Lex · Marriage & family suite', packId: '',
-    published: false,
+    packName: '识律 · 婚姻家事套件', packName_en: 'Lex · Marriage & family suite', packId: 'KoLA1fIQbJ-6pATXyAhWdg',
+    published: true,
   },
 ]
 

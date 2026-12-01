@@ -6,6 +6,7 @@ import Layout from '../components/Layout'
 import { useTranslation } from '../i18n-react'
 import {
   CAPABILITIES,
+  DELIVERY,
   MARKET_BASE,
   PLATFORM_MARKET,
   SUITES,
@@ -15,6 +16,7 @@ function Solutions() {
   const { t, i18n } = useTranslation()
   const zh = i18n.language.startsWith('zh')
   const pick = (a: string, b: string) => (zh ? a : b)
+  const visibleSuites = SUITES.filter((s) => s.published)
 
   return (
     <Layout>
@@ -66,6 +68,28 @@ function Solutions() {
         </div>
       </section>
 
+      <section className="bg-paper">
+        <div className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
+          <h2 className="font-display text-2xl font-semibold">{t('solutions.deliveryTitle')}</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-soft">
+            {t('solutions.deliveryLede')}
+          </p>
+          <ul className="mt-8 divide-y divide-line border-y-2 border-ink">
+            {DELIVERY.map((c) => (
+              <li key={c.id} className="grid gap-2 py-5 lg:grid-cols-12 lg:gap-6">
+                <div className="lg:col-span-3">
+                  <p className="font-display text-[15px] font-semibold">{pick(c.name, c.name_en)}</p>
+                  <p className="mt-1 text-xs text-ink-soft">{c.surface}</p>
+                </div>
+                <p className="text-sm leading-relaxed text-ink-soft lg:col-span-9">
+                  {pick(c.desc, c.desc_en)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="bg-mist">
         <div className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
           <h2 className="font-display text-2xl font-semibold">{t('solutions.suitesTitle')}</h2>
@@ -73,7 +97,7 @@ function Solutions() {
             {t('solutions.suitesLede')}
           </p>
           <div className="mt-8 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-2">
-            {SUITES.map((s) => (
+            {visibleSuites.map((s) => (
               <article key={s.id} className="flex flex-col bg-white p-6">
                 <h3 className="font-display text-lg font-semibold">{pick(s.name, s.name_en)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">

@@ -18,6 +18,8 @@
    +-- 打包 suites（套件 = 若干能力行 + 技能层内容）
    |     lex-legal-research / lex-contract-review-cn / lex-litigation-docs
    |     lex-civil-nine-step / lex-criminal-defense / lex-labor
+   |     lex-zhengxin-policy-impact / lex-consumer-rights / lex-fight-response
+   |     lex-ecommerce / lex-hotel / lex-marriage-family
    |
    +-- 档位 tiers（私有化装哪些数据域）
          引用包 / 语料包 / 文书包
@@ -42,7 +44,7 @@
 
 | 行 | 能力 | Capability | 云端 | 私有化 | 打包进套件 | 计量 |
 |---|---|---|---|---|---|---|
-| `search` | 法律检索 | Legal Search | 可用 | 可用 | 6 个套件全部 | 按次 |
+| `search` | 法律检索 | Legal Search | 可用 | 可用 | 全部法律套件 | 按次 |
 | `contract` | 合同智能 | LawBench | 可用 | 可用 | 合同审查 | 按次 + 按行 |
 | `matter` | 案件 | Matter | 可用 | 可用 | 平台直供（不打包） | 按次 |
 | `esign` | 电子签署 | E-Signature | 内测 | 未开放 | 合同审查（附加） | 按份 |
@@ -69,6 +71,11 @@
 | `lex-criminal-defense` | 识律 · 刑事辩护套件 | `search` | 总控流程 · 认罪认罚/不起诉论证 · 庭审发问提纲 |
 | `lex-labor` | 识律 · 劳动法套件 | `search` | 劳动仲裁全流程 · 劳动补偿金 / 人身损害双计算器 |
 | `lex-zhengxin-policy-impact` | 识律 · 政心政策解读套件 | `policy` | 政策作用面逐字抽取 · 名义方向三值 · 判断信封 |
+| `lex-consumer-rights` | 识律 · 消费者权益套件 | `search` | 消费纠纷诊断 · 惩罚性赔偿计算（退一赔三/十倍） · 12315/起诉路径 · 文书 |
+| `lex-fight-response` | 识律 · 打架应对套件 | `search` | 治安后果与程序 · 故意伤害/正当防卫定性 · 人身损害赔偿 · 和解/谅解书 |
+| `lex-ecommerce` | 识律 · 电商消费套件 | `search` | 网购纠纷法律层 · 平台/监管投诉路径 · 文书（不含平台内部规则） |
+| `lex-hotel` | 识律 · 酒店住宿套件 | `search` | 退订/超售/押金/安全保障 · 人身损害测算 · 投诉路径 |
+| `lex-marriage-family` | 识律 · 婚姻家事套件 | `search` | 离婚路径 · 财产分割 · 抚养权/抚养费 · 彩礼返还 · 家暴保护令 |
 
 **回答「合同审查怎么买」**：能力是 `contract`（+ `search`），打包是 `lex-contract-review-cn`，云上是控制台开通 + 按次/按行计量，私有化是交付包的 `corpus` 档。三句话一次说完，不必现场解释。
 

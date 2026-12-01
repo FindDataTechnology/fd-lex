@@ -66,7 +66,7 @@ export const CAPABILITIES: SolutionCapability[] = [
     desc_en: 'Reads a policy document into scope, a three-valued direction and a judgment envelope with counter-evidence; genealogy runs on reference entities and edges.',
     surface: 'fd-zhengxin-reference · 7 个工具',
   },
-}
+];
 
 /** 交付形态与接入面（真源 segment=delivery），不是可单独报价的能力行。 */
 export const DELIVERY: SolutionCapability[] = [

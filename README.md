@@ -1,53 +1,54 @@
 # fd-lex
 
 <!-- deploy-location -->
-> **部署清单不在本仓。** 集群清单已迁至 `fd-infra-deploy/all-services/`，
-> Application 定义在 `fd-infra-deploy/argocd/`。
-> 原因与判据：`openspec/changes/consolidate-deploy-manifests`（2026-11-20）。
+> **Deploy manifests are not in this repo.** Cluster manifests have moved to `fd-infra-deploy/all-services/`,
+> and Application definitions live in `fd-infra-deploy/argocd/`.
+> Rationale and criteria: `openspec/changes/consolidate-deploy-manifests` (2026-11-20).
 
-
-> **Part of the [Lex line (寻数·识律)](https://www.finddatatech.cloud/products/lex) of [FindData](https://www.finddatatech.cloud)** — the legal workbench platform: matter management, metering and metering audit, served as REST and MCP surfaces.
-
-识律（lex）独立平台门面单仓：四入口的 web 面（官网 / 控制台 / 管理后台）+ FastAPI 服务端（结算/分发/后台 API）。
-
-**两个宿主面（不是同一入口的两个地址）**——完整口径见 `docs/PRODUCT-LINEUP.md` 与单一真源 `docs/product-lineup.json`：
-
-| 宿主面 | 域名 | 职责 |
-|---|---|---|
-| 产品面 `product` | `law.finddatatech.cloud` | 良律（LiangLü）产品门面；官网与材料里的对外入口指这里；页面声明 `rel=canonical` |
-| 平台面 `platform` | `lex.finddatatech.cloud` | 家族与既有客户入口，同时承载 `/console`、`/mcp`、签署人公网链——Logto 回跳与在途签署链钉在这里，**不可改指** |
-
-两面之间不做跳转（2026-10-30 裁决：各自独立可访问）。**已知欠账**：两面目前服务同一份前端构建产物，产品站与控制台的内容分化未做。
-
-建仓依据 `openspec/changes/lex-platform-v1`（task 4.1 **当年只落地骨架**；此后服务端已成长为真实计费面，见「仓结构」下的更正）。技术栈（design D12）：前端 React 19 + Vite + TS + Tailwind v4 + i18next 双语（fd 舰队配方）；服务端 Python FastAPI（萬星 bookkeeping 概念移植）；部署 cheap fd-prod + TCR + ArgoCD（mcp-service-deploy 既有模式）。
-
-服务本体（法条/类案/语料检索 MCP）在独立仓 `fd-legal-search-mcp`，本仓不承载检索实现。
-
-## 仓结构
-
-| 目录 | 内容 | 镜像（hkccr.ccs.tencentyun.com/finddata-business/） |
-|---|---|---|
-| `web/` | React 19 + Vite 单页：`/` 官网 landing、`/docs`、`/deploy` 等（**当前 4 个真实页面，仍在扩充**） | `fd-lex-web` |
-| `server/` | FastAPI 服务端：**51 个路由 / 7 个业务模块**（`billing` 结算与账本、`metering` 计量、`console_api` 租户控制台、`admin_api` 管理后台、`esignature` 电子签、`distribution` 分发、`matter` 事项），含 Logto JWKS 校验与 `require_admin` 门禁 | `fd-lex-api` |
-
-> ⚠️ **本节 2026-11-10 更正**：此前这里写的是「骨架期均为真实可渲染占位页」「FastAPI 服务端骨架：`/healthz`、`/api/version`」——**与代码不符**。服务端已是承载真实资金与身份的计费服务（sub2api 幂等结算 + 账本、计量摄取、电子签的 fail-closed provider 门、Range 分发），不是骨架。措辞失真会让读者低估它的风险等级（审计 06 §12）。
+> **Part of the [Lex line (寻数·识律)](https://www.finddatatech.cloud/products/lex)** — Law made understandable — for practitioners and the public alike.
 >
-> 数据库 schema 唯一事实源是 **alembic 迁移链**（`server/alembic/versions/`），启动时的 `create_all()` 默认关闭（`METERING_AUTO_CREATE_TABLES=false`）。
+> [English](README.md) · [简体中文](README.zh-CN.md)
 
-## 四入口规划
+Lex is a standalone platform facade repo: the four-entrance web surface (landing / console / admin) plus a FastAPI server (billing / distribution / admin APIs).
 
-| 入口 | 路径 | 说明 | 状态（2026-11-10 实测） |
+**Two host faces (not two addresses for one entrance)** — full definition in `docs/PRODUCT-LINEUP.md` and the single source of truth `docs/product-lineup.json`:
+
+| Host face | Domain | Responsibility |
+|---|---|---|
+| Product face `product` | `law.finddatatech.cloud` | LiangLü product facade; the public entry referenced by the website and materials; pages declare `rel=canonical` |
+| Platform face `platform` | `lex.finddatatech.cloud` | Family and existing-customer entry; also hosts `/console`, `/mcp`, and the signer public chain — Logto redirects and in-flight signing chains are pinned here and **must not be re-pointed** |
+
+The two faces do not redirect to each other (2026-10-30 ruling: each is independently reachable). **Known debt:** both faces currently serve the same front-end build; content divergence between the product site and the console is not done.
+
+Repo genesis: `openspec/changes/lex-platform-v1` (task 4.1 **only landed the skeleton that year**; the server has since grown into a real billing surface — see the correction under "Repo layout"). Stack (design D12): front end React 19 + Vite + TS + Tailwind v4 + i18next bilingual (fd fleet recipe); server Python FastAPI (ported from the Wanxing bookkeeping concepts); deployed on cheap fd-prod + TCR + ArgoCD (the existing mcp-service-deploy pattern).
+
+The service itself (statute / case / corpus retrieval MCP) lives in the separate repo `fd-legal-search-mcp`; this repo does not host the retrieval implementation.
+
+## Repo layout
+
+| Directory | Contents | Image (`hkccr.ccs.tencentyun.com/finddata-business/`) |
+|---|---|---|
+| `web/` | React 19 + Vite SPA: `/` landing, `/docs`, `/deploy`, etc. (**4 real pages today, still expanding**) | `fd-lex-web` |
+| `server/` | FastAPI server: **51 routes / 7 business modules** (`billing` settlement and ledger, `metering`, `console_api` tenant console, `admin_api` admin console, `esignature`, `distribution`, `matter`), including Logto JWKS validation and the `require_admin` gate | `fd-lex-api` |
+
+> ⚠️ **Correction 2026-11-10:** this section previously said "all skeleton-stage placeholder pages" and "FastAPI server skeleton: `/healthz`, `/api/version`" — **that did not match the code.** The server now carries real money and identity (sub2api idempotent settlement + ledger, metering ingestion, the e-signature fail-closed provider gate, Range distribution); it is not a skeleton. Stale wording makes readers underestimate its risk level (audit 06 §12).
+>
+> The single source of truth for the database schema is the **alembic migration chain** (`server/alembic/versions/`); `create_all()` at startup is off by default (`METERING_AUTO_CREATE_TABLES=false`).
+
+## Four-entrance plan
+
+| Entrance | Path | Description | Status (measured 2026-11-10) |
 |---|---|---|---|
-| 官网 landing | `/` | 「识律 Lex」品牌与产品定位（法律数据·应用·模型，全栈可私有化） | 已上线（另有 `/docs`、`/deploy`） |
-| 控制台 console | `/console` | 租户/用量/结算/分发入口 | **8 个业务页**：Overview / Usage / Billing / Quota / Credentials / Copilot 等 |
-| 管理后台 admin | `/admin` | 平台后台，按 panel 角色门禁模式 | **7 个业务页** |
-| 平台 API | `/api`（server 侧） | 结算/分发/后台 API | **51 个路由 / 7 个模块**（见上方更正） |
+| Landing | `/` | "Lex" brand and product positioning (legal data · applications · models, full-stack and privatizable) | Live (also `/docs`, `/deploy`) |
+| Console | `/console` | Tenant / usage / billing / distribution entry | **8 business pages**: Overview / Usage / Billing / Quota / Credentials / Copilot, etc. |
+| Admin | `/admin` | Platform back office, panel-role gated | **7 business pages** |
+| Platform API | `/api` (server side) | Billing / distribution / admin APIs | **51 routes / 7 modules** (see correction above) |
 
-i18n：i18next 中英双语（zh/en 各一个 `translation` namespace），导航栏可切换。
+i18n: i18next bilingual zh/en (one `translation` namespace each), switchable in the nav.
 
-## 本地开发
+## Local development
 
-server（FastAPI）：
+server (FastAPI):
 
 ```sh
 cd server
@@ -56,20 +57,20 @@ python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/uvicorn fd_lex_api.main:app --reload   # http://127.0.0.1:8000
 ```
 
-web（React + Vite）：
+web (React + Vite):
 
 ```sh
 cd web
 npm ci
 npm run dev        # http://localhost:5173
-npm run build      # 产物 dist/
+npm run build      # output in dist/
 ```
 
-## 发布通道
+## Release channel
 
-GitHub Actions -> TCR 个人版（`.github/workflows/image.yml`，一个 workflow 两个 job：web / api 各一）。
+GitHub Actions -> TCR personal edition (`.github/workflows/image.yml`, one workflow with two jobs: web / api).
 
-- 仓库：`hkccr.ccs.tencentyun.com/finddata-business/fd-lex-web`、`.../fd-lex-api`
-- tag：`sha-<短哈希>` + `main`；provenance 关闭、gha 缓存
-- the relay node tcr-relay 5 分钟内回灌 `ccr` 侧
-- 配方：`docs/IMAGE-RELEASE.md`（硬性要求：上游源为默认，国内镜像源一律 ARG 且默认空）
+- Repos: `hkccr.ccs.tencentyun.com/finddata-business/fd-lex-web`, `.../fd-lex-api`
+- Tags: `sha-<short hash>` + `main`; provenance off, GHA cache
+- The relay node tcr-relay backfills the `ccr` side within 5 minutes
+- Recipe: `docs/IMAGE-RELEASE.md` (hard requirement: upstream sources are the default; domestic mirrors are always ARG and default empty)

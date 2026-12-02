@@ -1,13 +1,13 @@
 # fd-lex
 
+> **Part of the [Lex line (寻数·识律)](https://www.finddatatech.cloud/products/lex)** — Law made understandable — for practitioners and the public alike.
+>
+> [English](README.md) · [简体中文](README.zh-CN.md)
+
 <!-- deploy-location -->
 > **Deploy manifests are not in this repo.** Cluster manifests have moved to `fd-infra-deploy/all-services/`,
 > and Application definitions live in `fd-infra-deploy/argocd/`.
 > Rationale and criteria: `openspec/changes/consolidate-deploy-manifests` (2026-11-20).
-
-> **Part of the [Lex line (寻数·识律)](https://www.finddatatech.cloud/products/lex)** — Law made understandable — for practitioners and the public alike.
->
-> [English](README.md) · [简体中文](README.zh-CN.md)
 
 Lex is a standalone platform facade repo: the four-entrance web surface (landing / console / admin) plus a FastAPI server (billing / distribution / admin APIs).
 

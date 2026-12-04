@@ -167,3 +167,21 @@ def test_空票被当畸形而不是未配置(keypair):
     with pytest.raises(LineTokenRejected) as excinfo:
         verify_line_token("", settings=_settings(public_pem), jwks_client_factory=_no_network)
     assert excinfo.value.reason == LineTokenRejected.TOKEN_MALFORMED
+
+
+def test_缺_iat_不跳过_TTL_上限(keypair):
+    """`iat` 缺失不得跳过 600s 上限：有效签名 + 十年 exp 也必须拒。"""
+    private_pem, public_pem = keypair
+    now = int(time.time())
+    token = pyjwt.encode(
+        {
+            "iss": ISSUER, "sub": "42", "aud": LINE, "source": LINE,
+            "scope": "line:read", "exp": now + 10 * 365 * 24 * 3600,
+            "jti": "j-1",
+        },
+        private_pem, algorithm="ES256",
+    )
+    with pytest.raises(LineTokenRejected) as excinfo:
+        verify_line_token(token, settings=_settings(public_pem), jwks_client_factory=_no_network)
+    assert excinfo.value.reason == LineTokenRejected.MISSING_CLAIM
+    assert excinfo.value.detail == "iat"
